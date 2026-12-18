@@ -1,0 +1,10 @@
+# Only code, docs and the clip list are tracked. Audio, features, weights and
+# anyone's own library data (file lists, tags, predictions) stay local.
+/*
+!/.gitignore
+!/README.md
+!/RESEARCH.md
+!/LICENSE
+!/requirements.txt
+!/clips.csv
+!/scripts/
