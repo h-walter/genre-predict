@@ -4,6 +4,8 @@
 !/.gitignore
 !/README.md
 !/RESEARCH.md
+!/PLAN.md
+!/discogs_match.csv
 !/LICENSE
 !/requirements.txt
 !/clips.csv

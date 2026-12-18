@@ -161,3 +161,38 @@ offered for non-commercial research. Whether weights trained on them may ship in
 a GPL app is unsettled; decide that before releasing the model. The clips
 themselves must not be redistributed. MAEST, MERT and MuQ weights are
 non-commercial, so they weren't used.
+
+## What limits accuracy (2026-12-18)
+
+`scripts/levers.py`, output in PLAN.md: public-data learning curve is flat
+(broad genre on Beatport 70.7 % → 76.3 % → 75.7 % at 10 / 50 / 100 % of
+artists, frozen encoder); on a DJ's 8 genres accuracy rises ~3 points per
+doubling of tagged tracks (23.6 % at ~7 a genre, 29.1 % at ~28; top three
+57 % → 61 %); training on every 8-bar section gives 31.4 % vs 29.0 %. The
+next steps are in [PLAN.md](PLAN.md).
+
+## Discogs as a label source (2026-12-18)
+
+Discogs' monthly releases dump (2026-12-01, CC0, 10.6 GB) streamed to its
+5,048,551 electronic releases (`scripts/discogs_dump.py`).
+
+**Relabelling the training set.** 1,409 of the 3,350 netlabel releases in
+training match a Discogs release by catalogue number, confirmed by a track
+title or by artist and label (`scripts/discogs_match.py`); 980 have one clear
+genre, and the old tag agrees on 77 %. Relabelling those (586 clips) and
+retraining: broad right when filled in 88.6 % (was 87.6 %), techno 39 % (41 %).
+No change: the netlabel tags were already mostly right; the loose ones are
+Jamendo's, which Discogs can't match.
+
+**More netlabel audio per style.** Across all 61,508 Creative Commons netlabel
+releases, 11,345 match Discogs, mostly ambient, experimental and IDM. Hard
+House 3, Hardstyle 8, Ghetto 11, Hard Techno 42, House 277 (32 with one clear
+genre). Club genres of this kind come out on commercial labels; free audio for
+them barely exists.
+
+**Offline lookup of a DJ's tracks** (artist + title against the dump, nothing
+sent anywhere; `scripts/discogs_lookup.py`): 73 of 289 found (25 %; edits,
+bootlegs and new releases are missing). Where found, the DJ's genre is among
+the Discogs styles 45 % of the time: Discogs files most hard techno, hardstyle
+and ghettotech under "Techno". Store genres and a DJ's genres are different
+taxonomies.
