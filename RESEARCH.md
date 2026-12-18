@@ -123,6 +123,35 @@ and their number (~25–60 a genre, eight neighbouring 125–160 BPM genres), no
 the input format. Hard Techno is the worst (9 %), mostly called Trance or
 Hard House; Hardstyle and Tech House are the best (50–60 %).
 
+### Other open models (2026-12-18)
+
+Same 289 tracks and folds as above (one DJ's tags, 8 genres, chance 12 %),
+the same simple classifier on each model's features, plus Discogs-EffNet's own
+answer restricted to those 8 styles (Discogs names them identically; Ghettotech
+is "Ghetto"):
+
+| Model | Right |
+| --- | --- |
+| Ours (fine-tuned CLAP + rhythm), retrained on the DJ's genres | 29.0 % |
+| [Discogs-EffNet](https://essentia.upf.edu/models.html) features, retrained | 26.9 % |
+| Discogs-EffNet's 400 style scores, retrained | 23.5 % |
+| [Beatport EDM classifier](https://github.com/mir-aidj/EDM-subgenre-classifier) features, retrained | 23.6 % |
+| Ours + Discogs-EffNet features | 28.4 % |
+| Discogs-EffNet as it comes | 25.3 % |
+
+None beats ours, and combining adds nothing. Out of the box, Discogs-EffNet
+calls most hard dance "Techno" (Hard Techno 12 %, Hard House 15 %, Tech House
+4 %); the Beatport classifier calls almost everything above 140 BPM
+"hard-dance". Discogs-EffNet models are CC BY-NC-SA, so they could not ship
+anyway (`scripts/discogs.py`).
+
+The Beatport classifier (MIT) as published is broken: its prediction script
+feeds raw power mels, and scores 9 % on GiantSteps Beatport clips (44 clips, 11
+of its genres). Log-scaled mels, as its training data must have been, bring it
+to 45 %. Its saved model is a legacy pickle that also holds an unused GRU;
+`scripts/edm.py` reads it with an unpickler that refuses every class but the
+expected torch layers and copies the weights into the repo's model class.
+
 ## Training data and licences
 
 11,870 clips of 30 s (12,576 with the netlabel techno top-up, not in the shipped model), at most 10 per artist per genre: archive.org netlabel
