@@ -196,3 +196,25 @@ bootlegs and new releases are missing). Where found, the DJ's genre is among
 the Discogs styles 45 % of the time: Discogs files most hard techno, hardstyle
 and ghettotech under "Techno". Store genres and a DJ's genres are different
 taxonomies.
+
+## Personal classifier (2026-12-18)
+
+`scripts/personal.py`: a logistic regression on every 8-bar section of the
+DJ's tagged tracks (section embedding from the shared model + the track's
+rhythm features), averaged per track. Retrains from scratch in about a second
+on 355 tracks, so a correction is an edited tag and a rerun. Writes three
+suggestions for every untagged track, least sure first.
+
+Artists held out, 8 genres, 289 tracks: right 30.8 %, in top 3 61.0 %. Adding
+the shared model's 30 scores as features: 29.5 % (no help). All 12 genres with
+at least 5 tracks (355 tracks): 26.6 %, top 3 54.4 %.
+
+Its certainty means little: on the 41 % of tracks where its top score is at
+least 0.5 it is right 35.5 %, barely above 30.8 % overall. So it should
+suggest, never fill in.
+
+Asking about the least-sure tracks first (`scripts/ask_sim.py`, 10 splits,
+starting from two tracks a genre, 10 more per round): 33.2 % at 126 tagged
+tracks vs 29.9 % picking at random, and above the 29.8 % from tagging all 226.
+The gain is a few points; the order still pays because the confusing tracks
+it leaves for last also hurt training.

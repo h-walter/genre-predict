@@ -46,7 +46,9 @@ the DJ's own taxonomy, so they have to be learned from the DJ.
 
 1. ~~Relabel the training set from Discogs.~~ Done: no gain (88.6 % vs 87.6 %
    filled-in broad, techno 39 %).
-2. **Learn each DJ's genres from their own library.** A per-user head on the
+2. **Learn each DJ's genres from their own library.** Built: `scripts/personal.py`
+   (30.8 %, top three 61 %; its certainty doesn't mark right answers, so it
+   suggests and never fills in; asking least-sure first: +3 points). A per-user head on the
    shared encoder, trained on the tracks they have tagged and retrained in
    seconds on each correction; ask about the least certain tracks first. Train
    on every 8-bar section (+2.4). Show the top three (61 % vs 29 %).

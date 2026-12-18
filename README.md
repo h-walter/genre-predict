@@ -46,6 +46,21 @@ Scripts run from the repo root and write their data beside them (`clips/`,
 | Export to ONNX, then 8-bit | `export.py`, `quant.py` |
 | Predict for your own files | `predict.py list.txt out.csv` |
 
+## Your own genres
+
+Fine genres are each DJ's own, so they're learned from the tracks you've tagged.
+`sections.py <stick or library root> emb/mine.npz` encodes your tracks once
+(needs rekordbox analysis for the beat grid); then
+
+```bash
+venv/bin/python scripts/personal.py suggest.csv tags.csv emb/mine.npz
+```
+
+with `tags.csv` as `file,genre` (empty genre = untagged) writes three
+suggestions for each untagged track, least sure first. Tag or correct a few of
+those and run it again: it retrains in about a second. `EVAL=1` scores it on
+your tags instead. On one DJ's 8 genres: right 31 %, in the top three 61 %.
+
 `clips.csv` lists every training clip's source, id, genre, artist and licence,
 for credit and to rebuild the set; the audio itself isn't redistributed.
 `sections.py` and `mine_cv.py` are the song-structure experiment (8-bar sections
